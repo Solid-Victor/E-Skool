@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tenant Login Test</title>
+</head>
+<body>
+    <h1>Tenant Login Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        const resultDiv = document.getElementById('result');
+        
+        // Test tenant login API
+        resultDiv.innerHTML += '<h2>Testing Tenant Login API:</h2>';
+        
+        const testLogin = async () => {
+            try {
+                const response = await fetch('http://localhost:8000/api/accounts/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'edward@mirriamandsons.com',
+                        password: 'admin123',
+                        subdomain: 'mirriam-and-sons-schools'
+                    })
+                });
+                
+                resultDiv.innerHTML += `<p>Status: ${response.status}</p>`;
+                const data = await response.json();
+                resultDiv.innerHTML += `<p>Response: ${JSON.stringify(data, null, 2)}</p>`;
+                
+                if (response.ok) {
+                    resultDiv.innerHTML += '<p style="color: green;">✅ Login successful!</p>';
+                } else {
+                    resultDiv.innerHTML += '<p style="color: red;">❌ Login failed</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML += `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        };
+        
+        testLogin();
+    </script>
+</body>
+</html> 

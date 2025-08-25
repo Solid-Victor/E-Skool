@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bluehost-blue: #3575D3;
+  --bluehost-navy: #1B1B3D;
+  --bluehost-lime: #c2e812;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-white text-gray-900;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .heading-1 {
+    @apply text-5xl md:text-6xl font-bold text-gray-900;
+  }
+
+  .heading-2 {
+    @apply text-4xl md:text-5xl font-bold text-gray-900;
+  }
+
+  .heading-3 {
+    @apply text-3xl md:text-4xl font-bold text-gray-900;
+  }
+
+  .text-body {
+    @apply text-lg text-gray-600 leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-white rounded-full hover:opacity-90 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 bg-blue-600;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-gray-700 bg-white rounded-full hover:bg-gray-50 transition-all shadow-sm hover:shadow-md border border-gray-200 transform hover:-translate-y-0.5;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all transform hover:-translate-y-1 p-8;
+  }
+
+  .badge {
+    @apply inline-block px-4 py-2 rounded-full text-sm font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .badge-secondary {
+    @apply badge bg-indigo-100 text-indigo-700;
+  }
+
+  .badge-white {
+    @apply badge bg-white/10 text-white;
+  }
+
+  .image-rounded {
+    @apply rounded-3xl shadow-xl;
+  }
+
+  .image-hover {
+    @apply transform hover:scale-[1.02] transition-transform duration-300;
+  }
+
+  .list-item {
+    @apply flex items-start space-x-3;
+  }
+
+  .list-bullet {
+    @apply w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-1;
+  }
+
+  .list-bullet-inner {
+    @apply w-2 h-2 rounded-full bg-blue-600;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors;
+  }
+
+  .benefits-card {
+    @apply bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow;
+  }
+
+  .feature-list-item {
+    @apply flex items-center space-x-2 text-gray-700;
+  }
+
+  .feature-dot {
+    @apply w-1.5 h-1.5 bg-blue-600 rounded-full;
+  }
+
+  .stats-card {
+    @apply text-center p-6;
+  }
+
+  .footer {
+    @apply bg-gray-900 text-white py-16 border-t border-gray-800;
+  }
+}
+
+.section-padding {
+  @apply py-16 md:py-20;
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+    linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hero-section {
+  background-image: url('/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to right,
+    rgba(27, 27, 61, 0.95) 0%,
+    rgba(27, 27, 61, 0.85) 60%,
+    rgba(27, 27, 61, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+.hero-section > * {
+  position: relative;
+  z-index: 2;
+}

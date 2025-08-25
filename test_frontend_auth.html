@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Auth Test</title>
+</head>
+<body>
+    <h1>Frontend Authentication Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        // Test localStorage access
+        const resultDiv = document.getElementById('result');
+        
+        // Check if localStorage is available
+        if (typeof(Storage) !== "undefined") {
+            resultDiv.innerHTML += '<p>✅ localStorage is available</p>';
+            
+            // Check for platform tokens
+            const accessToken = localStorage.getItem('platform_access_token');
+            const refreshToken = localStorage.getItem('platform_refresh_token');
+            
+            if (accessToken) {
+                resultDiv.innerHTML += '<p>✅ Access token found: ' + accessToken.substring(0, 50) + '...</p>';
+            } else {
+                resultDiv.innerHTML += '<p>❌ No access token found</p>';
+            }
+            
+            if (refreshToken) {
+                resultDiv.innerHTML += '<p>✅ Refresh token found: ' + refreshToken.substring(0, 50) + '...</p>';
+            } else {
+                resultDiv.innerHTML += '<p>❌ No refresh token found</p>';
+            }
+            
+            // Test API call
+            if (accessToken) {
+                fetch('http://localhost:8000/api/accounts/platform/profile/', {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    resultDiv.innerHTML += '<p>✅ Profile API call successful: ' + JSON.stringify(data).substring(0, 100) + '...</p>';
+                })
+                .catch(error => {
+                    resultDiv.innerHTML += '<p>❌ Profile API call failed: ' + error.message + '</p>';
+                });
+            }
+        } else {
+            resultDiv.innerHTML += '<p>❌ localStorage is not available</p>';
+        }
+    </script>
+</body>
+</html> 

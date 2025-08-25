@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Debug Test</title>
+</head>
+<body>
+    <h1>Authentication Debug Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        const resultDiv = document.getElementById('result');
+        
+        // Check localStorage
+        const accessToken = localStorage.getItem('platform_access_token');
+        const refreshToken = localStorage.getItem('platform_refresh_token');
+        
+        resultDiv.innerHTML += '<h2>LocalStorage Check:</h2>';
+        resultDiv.innerHTML += `<p>Access Token: ${accessToken ? 'Found (' + accessToken.substring(0, 50) + '...)' : 'Not found'}</p>`;
+        resultDiv.innerHTML += `<p>Refresh Token: ${refreshToken ? 'Found (' + refreshToken.substring(0, 50) + '...)' : 'Not found'}</p>`;
+        
+        // Test API call if token exists
+        if (accessToken) {
+            resultDiv.innerHTML += '<h2>API Test:</h2>';
+            
+            fetch('http://localhost:8000/api/accounts/platform/profile/', {
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => {
+                resultDiv.innerHTML += `<p>Profile API Status: ${response.status}</p>`;
+                return response.json();
+            })
+            .then(data => {
+                resultDiv.innerHTML += `<p>Profile API Response: ${JSON.stringify(data).substring(0, 200)}...</p>`;
+            })
+            .catch(error => {
+                resultDiv.innerHTML += `<p>Profile API Error: ${error.message}</p>`;
+            });
+        }
+        
+        // Test platform overview API
+        resultDiv.innerHTML += '<h2>Platform Overview Test:</h2>';
+        fetch('http://localhost:8000/api/platform/overview/', {
+            headers: {
+                'Authorization': `Bearer ${accessToken || ''}`,
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => {
+            resultDiv.innerHTML += `<p>Overview API Status: ${response.status}</p>`;
+            return response.json();
+        })
+        .then(data => {
+            resultDiv.innerHTML += `<p>Overview API Response: ${JSON.stringify(data).substring(0, 200)}...</p>`;
+        })
+        .catch(error => {
+            resultDiv.innerHTML += `<p>Overview API Error: ${error.message}</p>`;
+        });
+    </script>
+</body>
+</html> 

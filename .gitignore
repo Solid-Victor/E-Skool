@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.env
+.env
+
+# Node.js
+node_modules/
+.next/
+npm-debug.log
+.yarn/
+.cache/
+
+# Django
+db.sqlite3
+/media/
+staticfiles/
+
+# VSCode
+.vscode/
+
+# Docker
+*.pid
+*.bak
+*.tar
+*.gz
+
+# OS files
+.DS_Store
+Thumbs.db
